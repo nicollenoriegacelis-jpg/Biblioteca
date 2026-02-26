@@ -1,3 +1,5 @@
+import java.sql.SQLOutput;
+
 public class Biblioteca {
 
     private String titulo;
@@ -68,7 +70,28 @@ public class Biblioteca {
         System.out.println("titulo"+ this.getTitulo());
         System.out.println("autor"+ this.getAutor());
         System.out.println("cantidadDisponible"+ this.getCantidadDisponible());
-
+        System.out.println("estado"+ this.estado);
 
     }
+    public void titulo(String titulo){
+        this.titulo = titulo;
+        System.out.println("titulo:" + titulo);
+    }
+
+    public void autor (String autor){
+        this.autor = autor;
+        System.out.println("autor:" + autor);
+    }
+       public void copias (int inventario, int prestar){
+        this.cantidadDisponible = inventario - prestar;
+           System.out.println("prestados" + prestar);
+           System.out.println("disponibles" + cantidadDisponible);
+       }
+       public boolean disponible (){
+        return cantidadDisponible<0;
+       }
+
+
+
+
 }
